@@ -60,19 +60,32 @@
         <h2><a href="#" id="wipe" title="Destroy all data, take no prisoners!">WIPE DATA</a></h2>
       </div>
       <div id="import">
-        <p>Enter your Clicky username and password to automatically import all your sites.</p>
+        <p>Enter your Clicky user API key to automatically import all your sites.</p>
         <p>
-          Your information is only used to make a one-time API request (via HTTPS) and is not
-          stored.
+          To find your key, log in to Clicky and go to your
+          <a href="https://clicky.com/user/edit" target="_blank" rel="noopener">user preferences</a>
+          page. Your user API key is listed in the <b>Authentication</b> section.
+          <a href="https://clicky.com/blog/api-post-userkey" target="_blank" rel="noopener"
+            >Learn more about user API keys.</a
+          >
+        </p>
+        <p>
+          Your key is only used to make a one-time API request (via HTTPS) and is not stored.
         </p>
         <p><b>Importing from Clicky will delete any sites you have already manually entered</b>.</p>
         <br />
         <form id="import_form" action="">
           <p>
-            <label for="username">Username:</label>
-            <input id="username" type="text" class="username" name="username" value="" />
-            <label for="password">Password:</label>
-            <input id="password" type="password" class="password" name="password" value="" />
+            <label for="userkey">User API Key:</label>
+            <input
+              id="userkey"
+              type="password"
+              class="userkey"
+              name="userkey"
+              value=""
+              autocomplete="off"
+              spellcheck="false"
+            />
           </p>
           <br />
           <p><input value="Import Sites from Clicky" type="submit" id="import_button" /></p>

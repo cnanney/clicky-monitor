@@ -141,16 +141,22 @@ function getFormData(form) {
       e.preventDefault()
       $('#import_loader').show()
       $('#import_error').hide().text('')
-      const username = $('#username').val()
-      const password = $('#password').val()
-      const apiString = ClickyChrome.Functions.buildApiUrl('account', {
-        username: username,
-        password: password,
-        output: 'json'
-      })
+      const userkey = String($('#userkey').val() || '').trim()
+      if (!userkey) {
+        $('#import_loader').hide()
+        $('#import_error').show().text('Please enter your Clicky user API key.')
+        return
+      }
+      // The user key is sent in a POST body so it never appears in the request URL
+      const apiString = ClickyChrome.Functions.buildApiUrl('account', { output: 'json' })
       try {
         console.log('[Options] Import API URL:', apiString)
-        const response = await fetch(apiString, { cache: 'no-store' })
+        const response = await fetch(apiString, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ userkey }),
+        })
         let errorText = `HTTP error! status: ${response.status}`
         if (!response.ok) {
           try {
@@ -272,7 +278,7 @@ ClickyChrome.Options.init = async function () {
 
     $('#problems, #import').hide()
     $('#import_error').hide()
-    $('#username, #password').val('')
+    $('#userkey').val('')
     $('#save_feedback').hide()
   } catch (error) {
     console.error('[Options] Error initializing options:', error)
