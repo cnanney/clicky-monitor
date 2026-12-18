@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <title>ClickyChrome Options</title>
@@ -54,25 +54,21 @@
       <div id="problems">
         <p>
           If you are experiencing problems or have entered incorrect data and would like to start
-          fresh, click below to wipe all local ClickyChrome data.
+          fresh,<br />click below to wipe all local ClickyChrome data.
         </p>
-        <br />
         <h2><a href="#" id="wipe" title="Destroy all data, take no prisoners!">WIPE DATA</a></h2>
       </div>
       <div id="import">
-        <p>Enter your Clicky user API key to automatically import all your sites.</p>
         <p>
-          To find your key, log in to Clicky and go to your
-          <a href="https://clicky.com/user/edit" target="_blank" rel="noopener">user preferences</a>
-          page. Your user API key is listed in the <b>Authentication</b> section.
-          <a href="https://clicky.com/blog/api-post-userkey" target="_blank" rel="noopener"
-            >Learn more about user API keys.</a
-          >
+          Enter your Clicky user API key to import all your sites using the
+          <a href="https://clicky.com/help/api/account" target="_blank" rel="noopener"
+            >Account API</a
+          >.
         </p>
+        <p>Your key is only used once and is not stored.</p>
         <p>
-          Your key is only used to make a one-time API request (via HTTPS) and is not stored.
+          <b>Note: Importing from Clicky will delete all existing sites.</b>
         </p>
-        <p><b>Importing from Clicky will delete any sites you have already manually entered</b>.</p>
         <br />
         <form id="import_form" action="">
           <p>
