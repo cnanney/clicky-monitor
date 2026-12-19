@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <title>ClickyChrome Options</title>
@@ -54,25 +54,34 @@
       <div id="problems">
         <p>
           If you are experiencing problems or have entered incorrect data and would like to start
-          fresh, click below to wipe all local ClickyChrome data.
+          fresh,<br />click below to wipe all local ClickyChrome data.
         </p>
-        <br />
         <h2><a href="#" id="wipe" title="Destroy all data, take no prisoners!">WIPE DATA</a></h2>
       </div>
       <div id="import">
-        <p>Enter your Clicky username and password to automatically import all your sites.</p>
         <p>
-          Your information is only used to make a one-time API request (via HTTPS) and is not
-          stored.
+          Enter your Clicky user API key to import all your sites using the
+          <a href="https://clicky.com/help/api/account" target="_blank" rel="noopener"
+            >Account API</a
+          >.
         </p>
-        <p><b>Importing from Clicky will delete any sites you have already manually entered</b>.</p>
+        <p>Your key is only used once and is not stored.</p>
+        <p>
+          <b>Note: Importing from Clicky will delete all existing sites.</b>
+        </p>
         <br />
         <form id="import_form" action="">
           <p>
-            <label for="username">Username:</label>
-            <input id="username" type="text" class="username" name="username" value="" />
-            <label for="password">Password:</label>
-            <input id="password" type="password" class="password" name="password" value="" />
+            <label for="userkey">User API Key:</label>
+            <input
+              id="userkey"
+              type="password"
+              class="userkey"
+              name="userkey"
+              value=""
+              autocomplete="off"
+              spellcheck="false"
+            />
           </p>
           <br />
           <p><input value="Import Sites from Clicky" type="submit" id="import_button" /></p>
